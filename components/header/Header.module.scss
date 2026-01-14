@@ -1,0 +1,714 @@
+// Переменные
+$primary-color: #e52d2d;
+$primary-hover: #ff6b6b;
+$text-color: #1a1a1a;
+$text-light: #848a9a;
+$bg-light: #eff0f1;
+$transition: all 0.3s ease;
+
+// Анимации
+@keyframes underlineSlide {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+// Стили для Header
+.header {
+    &__underline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(to right, $primary-color, $primary-hover);
+        transform: scaleX(0);
+        transform-origin: left;
+
+        // Анимация подчеркивания при скролле
+        .header:has(+ .header-spacer:target) &,
+        .scrolling & {
+            animation: underlineSlide 0.3s ease-out forwards;
+        }
+    }
+}
+
+// Логотип
+.logo {
+    &__image {
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+}
+
+// Десктопная навигация
+.desktop-nav {
+    display: none;
+
+    @media (min-width: 1024px) {
+        display: flex;
+        gap: 60px;
+    }
+}
+
+.nav-link {
+    position: relative;
+    color: $text-color;
+    font-size: 1.125rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: $primary-color;
+        transition: width 0.3s ease;
+    }
+
+    &:hover {
+        color: $primary-color;
+
+        &::after {
+            width: 100%;
+        }
+    }
+}
+
+// Действия (правый блок)
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    @media (min-width: 768px) {
+        gap: 1.5rem;
+    }
+}
+
+// Телефон - десктоп версия
+.phone-desktop {
+    display: none;
+
+    @media (min-width: 1024px) {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: $transition;
+
+        &:hover {
+            .phone-number {
+                color: $primary-color;
+            }
+
+            .phone-icon {
+                transform: scale(1.1);
+                filter: brightness(1.2);
+            }
+        }
+    }
+}
+
+// Телефон - мобильная версия (только иконка)
+.phone-mobile {
+    @media (min-width: 1024px) {
+        display: none;
+    }
+
+    .phone-icon {
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.1);
+        }
+    }
+}
+
+.phone-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.phone-number {
+    font-weight: bold;
+    color: $text-color;
+    transition: color 0.3s ease;
+}
+
+.phone-label {
+    font-size: 0.875rem;
+    color: $text-light;
+}
+
+// Заказ - десктоп версия
+.order-desktop {
+    display: none;
+
+    @media (min-width: 1024px) {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: $transition;
+
+        &:hover {
+            .order-title {
+                color: $primary-color;
+            }
+
+            .pizza-icon {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+    }
+}
+
+// Заказ - мобильная версия (только иконка)
+.order-mobile {
+    @media (min-width: 1024px) {
+        display: none;
+    }
+
+    .pizza-icon {
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+    }
+}
+
+.order-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-title {
+    font-weight: bold;
+    color: $text-color;
+    transition: color 0.3s ease;
+}
+
+.order-label {
+    font-size: 0.875rem;
+    color: $text-light;
+}
+
+// Кнопка смены языка
+.language-switcher {
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: $bg-light;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: $transition;
+
+    &:hover {
+        background-color: $primary-color;
+
+        .language-text {
+            color: white;
+        }
+    }
+
+    @media (min-width: 768px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (min-width: 1024px) {
+        display: flex;
+    }
+}
+
+.language-text {
+    font-weight: bold;
+    color: $text-color;
+    transition: color 0.3s ease;
+}
+
+.language-flag {
+    position: absolute;
+    top: -0.125rem;
+    right: -0.125rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: linear-gradient(to bottom, white 50%, red 50%);
+}
+
+// Бургер-меню
+.burger-checkbox {
+    display: none;
+}
+
+.burger-button {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: $bg-light;
+    cursor: pointer;
+    position: relative;
+    transition: $transition;
+
+    &:hover {
+        background-color: $primary-color;
+
+        .burger-line {
+            background-color: white;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        display: none;
+    }
+}
+
+.burger-line {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5rem;
+    height: 2px;
+    background-color: $text-color;
+    transition: $transition;
+
+    &--top {
+        top: 1rem;
+    }
+
+    &--middle {
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    &--bottom {
+        bottom: 1rem;
+    }
+}
+
+// Отступ для контента
+.header-spacer {
+    height: 5rem;
+}
+
+// Боковое меню
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 40;
+    pointer-events: none;
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(2px);
+    }
+
+    &__content {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 100%;
+        background: white;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-out;
+        overflow-y: auto;
+
+        @media (min-width: 768px) {
+            width: 400px;
+            border-radius: 1rem 0 0 1rem;
+        }
+    }
+
+    // Показываем меню при активации чекбокса
+    .burger-checkbox:checked ~ & {
+        pointer-events: all;
+
+        .side-menu__overlay {
+            opacity: 1;
+        }
+
+        .side-menu__content {
+            transform: translateX(0);
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        // Анимация бургера в крестик
+        & ~ .header .burger-button {
+            .burger-line {
+                &--top {
+                    top: 50%;
+                    transform: translate(-50%, -50%) rotate(45deg);
+                }
+
+                &--middle {
+                    opacity: 0;
+                }
+
+                &--bottom {
+                    top: 50%;
+                    transform: translate(-50%, -50%) rotate(-45deg);
+                }
+            }
+        }
+    }
+}
+
+// Шапка бокового меню
+.side-menu__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid $bg-light;
+}
+
+.side-menu__title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: $text-color;
+}
+
+.side-menu__close {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: $bg-light;
+    cursor: pointer;
+    position: relative;
+    transition: $transition;
+
+    &:hover {
+        background-color: $primary-color;
+
+        .close-line {
+            background-color: white;
+        }
+    }
+}
+
+.close-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.5rem;
+    height: 2px;
+    background-color: $text-color;
+    transition: $transition;
+
+    &--1 {
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &--2 {
+        transform: translate(-50%, -50%) rotate(-45deg);
+    }
+}
+
+// Навигация в боковом меню
+.side-menu__nav {
+    padding: 1.5rem;
+}
+
+.side-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    transition: $transition;
+    margin-bottom: 0.5rem;
+
+    &:hover {
+        background-color: $bg-light;
+
+        .side-menu__link-icon {
+            background-color: $primary-color;
+            color: white;
+        }
+
+        .side-menu__link-text > div:first-child {
+            color: $primary-color;
+        }
+    }
+}
+
+.side-menu__link-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.5rem;
+    background-color: $bg-light;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: $transition;
+}
+
+.side-menu__link-text {
+    flex: 1;
+
+    > div:first-child {
+        font-weight: 500;
+        color: $text-color;
+        transition: color 0.3s ease;
+    }
+}
+
+.side-menu__link-subtitle {
+    font-size: 0.875rem;
+    color: $text-light;
+    margin-top: 0.25rem;
+}
+
+// Контакты в боковом меню
+.side-menu__contacts {
+    padding: 1.5rem;
+    border-top: 1px solid $bg-light;
+}
+
+.side-menu__phone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: $bg-light;
+    transition: $transition;
+    margin-bottom: 0.75rem;
+
+    &:hover {
+        background-color: $primary-color;
+
+        .side-menu__phone-text > div:first-child,
+        .side-menu__phone-label {
+            color: white;
+        }
+
+        .side-menu__phone-icon {
+            filter: brightness(0) invert(1);
+        }
+    }
+}
+
+.side-menu__phone-text {
+    flex: 1;
+
+    > div:first-child {
+        font-weight: bold;
+        color: $text-color;
+        transition: color 0.3s ease;
+    }
+}
+
+.side-menu__phone-label {
+    font-size: 0.875rem;
+    color: $text-light;
+    transition: color 0.3s ease;
+}
+
+.side-menu__order {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: $primary-color;
+    color: white;
+    transition: $transition;
+
+    &:hover {
+        background-color: $primary-hover;
+    }
+}
+
+.side-menu__order-text {
+    flex: 1;
+
+    > div:first-child {
+        font-weight: bold;
+    }
+}
+
+.side-menu__order-label {
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+.side-menu__order-counter {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: white;
+    color: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+// Кнопка смены языка в меню
+.side-menu__language {
+    padding: 1.5rem;
+    border-top: 1px solid $bg-light;
+    display: none;
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+        display: block;
+    }
+}
+
+.side-menu__language-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: $bg-light;
+    border: none;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+        background-color: $primary-color;
+        color: white;
+    }
+}
+
+.side-menu__language-flag {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: linear-gradient(to bottom, white 50%, red 50%);
+}
+
+// Медиа-запросы для адаптивности
+@media (max-width: 767px) {
+    // На мобильных скрываем кнопку смены языка
+    .language-switcher {
+        display: none !important;
+    }
+
+    // Телефон и заказ - только иконки
+    .phone-mobile,
+    .order-mobile {
+        display: flex;
+        align-items: center;
+    }
+
+    .phone-desktop,
+    .order-desktop {
+        display: none;
+    }
+
+    // Боковое меню на весь экран
+    .side-menu__content {
+        width: 100% !important;
+        border-radius: 0 !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    // На планшетах показываем кнопку смены языка
+    .language-switcher {
+        display: flex !important;
+    }
+
+    // Телефон и заказ - только иконки
+    .phone-mobile,
+    .order-mobile {
+        display: flex;
+        align-items: center;
+    }
+
+    .phone-desktop,
+    .order-desktop {
+        display: none;
+    }
+
+    // Десктопную навигацию скрываем
+    .desktop-nav {
+        display: none !important;
+    }
+
+    // Бургер показываем
+    .burger-button {
+        display: block !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    // На десктопах показываем полную навигацию
+    .desktop-nav {
+        display: flex !important;
+    }
+
+    // Телефон и заказ - с текстом
+    .phone-desktop,
+    .order-desktop {
+        display: flex !important;
+    }
+
+    .phone-mobile,
+    .order-mobile {
+        display: none !important;
+    }
+
+    // Бургер скрываем
+    .burger-button {
+        display: none !important;
+    }
+
+    // Кнопка смены языка показываем
+    .language-switcher {
+        display: flex !important;
+    }
+}
+
+// Отключаем скролл при открытом меню
+body:has(#burger-toggle:checked) {
+    overflow: hidden;
+}

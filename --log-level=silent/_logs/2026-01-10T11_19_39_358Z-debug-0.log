@@ -1,0 +1,19 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.12.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 warn Unknown cli config "--write". This will stop working in the next major version of npm.
+5 silly config load:file:D:\projects\pizza\.npmrc
+6 silly config load:file:C:\Users\parad\.npmrc
+7 silly config load:file:C:\Users\parad\AppData\Roaming\npm\etc\npmrc
+8 verbose title npm prettier .
+9 verbose argv "prettier" "." "--write" "--cache" "--log-level=silent"
+10 verbose logfile logs-max:10 dir:D:\projects\pizza\--log-level=silent\_logs\2026-01-10T11_19_39_358Z-
+11 verbose logfile D:\projects\pizza\--log-level=silent\_logs\2026-01-10T11_19_39_358Z-debug-0.log
+12 silly logfile done cleaning log files
+13 verbose cwd D:\projects\pizza
+14 verbose os Windows_NT 10.0.19045
+15 verbose node v24.12.0
+16 verbose npm  v11.6.2
+17 verbose exit 1
+18 verbose code 1

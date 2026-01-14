@@ -1,0 +1,118 @@
+// Переменные
+$color-bg-unselected: #eff0f1;
+$color-bg-selected: #ffffff;
+$color-text-primary: #111827;
+$color-text-secondary: #6b7280;
+$color-text-disabled: #9ca3af;
+
+$option-width: 58px;
+$option-height: 28px;
+$border-radius: 6px;
+$transition-duration: 150ms;
+$container-padding: 2px;
+
+.selector {
+    display: inline-block;
+}
+
+.selector__container {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.selector__label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+
+    .selector_disabled & {
+        color: $color-text-disabled;
+    }
+}
+
+.selector__options-container {
+    display: flex;
+    height: $option-height + ($container-padding * 2);
+    border-radius: $border-radius;
+    overflow: hidden;
+    padding: $container-padding;
+    background-color: $color-bg-unselected;
+    gap: 0;
+
+    // Убираем все разделители и границы
+    border: none;
+}
+
+.selector__option {
+    position: relative;
+    user-select: none;
+    width: $option-width;
+    height: $option-height;
+    min-width: $option-width;
+    min-height: $option-height;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Убираем все границы по умолчанию
+    border: none;
+    outline: none;
+
+    // Focus состояние - только при навигации с клавиатуры
+    &:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: -2px;
+        z-index: 10;
+    }
+
+    // Анимация при клике
+    &:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+
+    // Выбранная опция - только фон и тень, без рамок
+    &[aria-checked='true'] {
+        background-color: $color-bg-selected !important;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        border-radius: 4px; // Чуть меньше чем основной контейнер
+    }
+
+    // Hover эффект для невыбранных
+    &:not([aria-checked='true']):not(:disabled):hover {
+        background-color: darken($color-bg-unselected, 3%);
+        border-radius: 4px;
+    }
+}
+
+.selector__option-value {
+    line-height: 1;
+    font-weight: 600;
+    font-size: 0.875rem;
+
+    .selector__option[aria-checked='true'] & {
+        color: $color-text-primary;
+    }
+
+    .selector__option:not([aria-checked='true']) & {
+        color: $color-text-secondary;
+    }
+
+    .selector_disabled .selector__option & {
+        color: $color-text-disabled;
+    }
+}
+
+// Модификаторы блока
+.selector_disabled {
+    opacity: 0.6;
+
+    .selector__option {
+        cursor: not-allowed;
+
+        &:hover {
+            background-color: $color-bg-unselected !important;
+        }
+    }
+}

@@ -1,0 +1,45 @@
+@font-face {
+    font-family: 'Alegreya';
+    src: url('/fonts/Alegreya/source/Alegreya-VariableFont_wght.ttf');
+}
+
+.button {
+    // Базовые стили блока
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 900;
+    background-color: #e52d2d;
+    color: #ffffff;
+    font-size: 18px;
+    width: 240px;
+    font-family: 'Alegreya';
+
+    &::-moz-focus-inner {
+        border: 0;
+        padding: 0;
+    }
+
+    &_disabled {
+        background-color: #dbdbdb;
+        color: #939393;
+    }
+
+    &:hover:not(.button_disabled) {
+        background-color: #ff3c3c;
+    }
+
+    &:active:not(.button_disabled) {
+        background-color: #bf221e;
+    }
+
+    &:focus {
+        outline: 3px solid #8fc9ff;
+    }
+
+    &_fullWidth {
+        display: flex;
+    }
+}
